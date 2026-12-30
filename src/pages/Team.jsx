@@ -1,8 +1,9 @@
 import { useApp } from '../context/AppContext.jsx'
 
 export default function Team() {
-  const { user } = useApp()
-  const link = `${window.location.origin}/auth?ref=${user.id}`
+  const { displayUser } = useApp()
+  if (!displayUser) return null
+  const link = `${window.location.origin}/auth?ref=${displayUser.id}`
   return (
     <div className="px-4 pt-6">
       <h2 className="text-lg font-bold text-navy mb-2">My Team</h2>
