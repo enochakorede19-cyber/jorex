@@ -1,30 +1,25 @@
 import { useApp } from '../context/AppContext.jsx'
 
-export default function Profile() {
-  const { user, logout } = useApp()
+export default function Team() {
+  const { displayUser } = useApp()
+  if (!displayUser) return null
+  const link = `${window.location.origin}/auth?ref=${displayUser.id}`
   return (
     <div className="px-4 pt-6">
-      <h2 className="text-lg font-bold text-navy mb-4">My Account</h2>
-      <div className="bg-white rounded-2xl p-4 shadow-sm space-y-2 text-sm">
-        <div className="flex justify-between">
-          <span className="text-gray-500">Phone</span>
-          <span className="font-medium">{user.maskedPhone}</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-gray-500">User ID</span>
-          <span className="font-medium">{user.id}</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-gray-500">Level</span>
-          <span className="font-medium">{user.vip}</span>
-        </div>
+      <h2 className="text-lg font-bold text-navy mb-2">My Team</h2>
+      <div className="bg-white rounded-2xl p-4 shadow-sm">
+        <div className="text-xs text-gray-500">Referral link</div>
+        <div className="text-sm break-all text-navy font-medium mt-1">{link}</div>
+        <button
+          onClick={() => navigator.clipboard.writeText(link)}
+          className="mt-3 bg-navy text-white text-xs font-semibold px-4 py-2 rounded-lg"
+        >
+          Copy link
+        </button>
       </div>
-      <button
-        onClick={logout}
-        className="mt-6 w-full bg-red-50 text-red-600 rounded-xl py-3 font-semibold"
-      >
-        Log out
-      </button>
+      <div className="mt-4 bg-white rounded-2xl p-4 shadow-sm text-sm text-gray-500">
+        No referrals yet.
+      </div>
     </div>
   )
 }
