@@ -12,18 +12,76 @@ const actions = [
 ]
 
 export default function Dashboard() {
-  const { user, balance, totalIncome } = useApp()
+  const { displayUser, balance, totalIncome, totalDeposit } = useApp()
   const [tab, setTab] = useState('standard')
+
+  if (!displayUser) return null
+
+  const handleDeposit = async () => {
+    const amount = prompt('Enter amount (₦):')
+    if (!amount || isNaN(amount) || Number(amount) <= 0) return
+
+    const reference = 'dep_' + Date.now()
+    const email = `${displayUser.maskedPhone.replace(/\D/g, '')}@jorex.local`
+
+    try {
+      const res = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/korapay-checkout`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            amount: Number(amount),
+            email,
+            name: displayUser.maskedPhone,
+            reference,
+            redirect_url: window.location.origin,
+          }),
+        }
+      )
+      const json = await res.json()
+      if (json?.data?.checkout_url) {
+        window.location.href = json.data.checkout_url
+      } else {
+        alert('Could not start payment: ' + JSON.stringify(json))
+      }
+    } catch (err) {
+      alert('Error: ' + err.message)
+    }
+  }
+
+  const handleAction = (label) => {
+    if (label === 'Deposit') {
+      handleDeposit()
+      return
+    }
+    if (label === 'Withdraw') {
+      alert('Withdraw coming soon')
+      return
+    }
+    if (label === 'Transfer wallet') {
+      alert('Transfer coming soon')
+      return
+    }
+    if (label === 'Service') {
+      window.open('https://wa.me/', '_blank')
+      return
+    }
+    if (label === 'Group') {
+      window.open(import.meta.env.VITE_PARTNER_GROUP_URL || 'https://chat.whatsapp.com/', '_blank')
+      return
+    }
+  }
 
   return (
     <div className="px-4 pt-6">
       <div className="flex items-center gap-3 mb-4">
         <span className="bg-navy text-white text-xs font-bold px-3 py-1.5 rounded-full">
-          {user.vip}
+          {displayUser.vip}
         </span>
         <div>
-          <div className="text-sm font-semibold">{user.maskedPhone}</div>
-          <div className="text-[10px] text-gray-500">ID: {user.id}</div>
+          <div className="text-sm font-semibold">{displayUser.maskedPhone}</div>
+          <div className="text-[10px] text-gray-500">ID: {displayUser.id}</div>
         </div>
       </div>
 
@@ -34,7 +92,7 @@ export default function Dashboard() {
         </div>
         <div className="border-x border-white/20">
           <div className="text-[10px] opacity-70">Deposit</div>
-          <div className="font-bold">₦0</div>
+          <div className="font-bold">₦{totalDeposit.toLocaleString()}</div>
         </div>
         <div>
           <div className="text-[10px] opacity-70">Total Income</div>
@@ -44,7 +102,11 @@ export default function Dashboard() {
 
       <div className="bg-white rounded-2xl grid grid-cols-5 text-center py-4 mb-4 shadow-sm">
         {actions.map((a) => (
-          <button key={a.label} className="flex flex-col items-center text-[10px] text-gray-600">
+          <button
+            key={a.label}
+            onClick={() => handleAction(a.label)}
+            className="flex flex-col items-center text-[10px] text-gray-600"
+          >
             <span className="text-xl mb-1">{a.icon}</span>
             {a.label}
           </button>
@@ -88,7 +150,11 @@ export default function Dashboard() {
 
       <div className="space-y-4">
         {packages.map((p) => (
-          <PackageCard key={p.id} pkg={p} onBuy={() => alert('Hook to Korapay checkout')} />
+          <PackageCard
+            key={p.id}
+            pkg={p}
+            onBuy={() => alert('Hook to Korapay checkout')}
+          />
         ))}
       </div>
     </div>
