@@ -12,20 +12,18 @@ const actions = [
 ]
 
 export default function Dashboard() {
-  const { displayUser, balance, totalIncome, totalDeposit } = useApp()
+  const { user, balance, totalIncome } = useApp()
   const [tab, setTab] = useState('standard')
-
-  if (!displayUser) return null
 
   return (
     <div className="px-4 pt-6">
       <div className="flex items-center gap-3 mb-4">
         <span className="bg-navy text-white text-xs font-bold px-3 py-1.5 rounded-full">
-          {displayUser.vip}
+          {user.vip}
         </span>
         <div>
-          <div className="text-sm font-semibold">{displayUser.maskedPhone}</div>
-          <div className="text-[10px] text-gray-500">ID: {displayUser.id}</div>
+          <div className="text-sm font-semibold">{user.maskedPhone}</div>
+          <div className="text-[10px] text-gray-500">ID: {user.id}</div>
         </div>
       </div>
 
@@ -36,7 +34,7 @@ export default function Dashboard() {
         </div>
         <div className="border-x border-white/20">
           <div className="text-[10px] opacity-70">Deposit</div>
-          <div className="font-bold">₦{totalDeposit.toLocaleString()}</div>
+          <div className="font-bold">₦0</div>
         </div>
         <div>
           <div className="text-[10px] opacity-70">Total Income</div>
