@@ -6,15 +6,12 @@ const presets = [500, 1000, 2000, 5000]
 export default function Deposit() {
   const navigate = useNavigate()
   const [amount, setAmount] = useState('')
-  const [showNotice, setShowNotice] = useState(false)
-
   const numericAmount = Number(amount)
   const validAmount = Number.isFinite(numericAmount) && numericAmount > 0
 
   const handleContinue = (event) => {
     event.preventDefault()
     if (!validAmount) return
-    setShowNotice(true)
   }
 
   return (
@@ -49,7 +46,6 @@ export default function Deposit() {
             value={amount}
             onChange={(event) => {
               setAmount(event.target.value)
-              setShowNotice(false)
             }}
             className="w-full bg-transparent text-3xl font-bold outline-none placeholder:text-white/40"
           />
@@ -97,13 +93,7 @@ export default function Deposit() {
           Continue
         </button>
       </form>
-
-      {showNotice && (
-        <div role="status" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-          <p className="font-semibold mb-1">Demo deposit only</p>
-          <p>This is a preview of the deposit flow. No payment has been taken and your wallet balance has not changed.</p>
-        </div>
-      )}
+      <p className="mt-3 text-center text-[11px] text-gray-500">Demo mode · no real payment is processed.</p>
     </main>
   )
 }
