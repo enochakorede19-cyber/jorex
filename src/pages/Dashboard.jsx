@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext.jsx'
 import { packages } from '../data/mock.js'
 import PackageCard from '../components/PackageCard.jsx'
@@ -45,21 +44,10 @@ export default function Dashboard() {
 
       <div className="bg-white rounded-2xl grid grid-cols-5 text-center py-4 mb-4 shadow-sm">
         {actions.map((a) => (
-          a.label === 'Deposit' ? (
-            <Link
-              key={a.label}
-              to="/deposit"
-              className="flex flex-col items-center text-[10px] text-gray-600"
-            >
-              <span className="text-xl mb-1">{a.icon}</span>
-              {a.label}
-            </Link>
-          ) : (
-            <button key={a.label} type="button" className="flex flex-col items-center text-[10px] text-gray-600">
-              <span className="text-xl mb-1">{a.icon}</span>
-              {a.label}
-            </button>
-          )
+          <button key={a.label} className="flex flex-col items-center text-[10px] text-gray-600">
+            <span className="text-xl mb-1">{a.icon}</span>
+            {a.label}
+          </button>
         ))}
       </div>
 
