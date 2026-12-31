@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext.jsx'
 import { packages } from '../data/mock.js'
 import PackageCard from '../components/PackageCard.jsx'
@@ -13,6 +14,7 @@ const actions = [
 
 export default function Dashboard() {
   const { user, balance, totalIncome } = useApp()
+  const navigate = useNavigate()
   const [tab, setTab] = useState('standard')
 
   return (
@@ -44,7 +46,12 @@ export default function Dashboard() {
 
       <div className="bg-white rounded-2xl grid grid-cols-5 text-center py-4 mb-4 shadow-sm">
         {actions.map((a) => (
-          <button key={a.label} className="flex flex-col items-center text-[10px] text-gray-600">
+          <button
+            key={a.label}
+            type="button"
+            onClick={() => a.label === "Deposit" && navigate("/deposit")}
+            className="flex flex-col items-center text-[10px] text-gray-600"
+          >
             <span className="text-xl mb-1">{a.icon}</span>
             {a.label}
           </button>
