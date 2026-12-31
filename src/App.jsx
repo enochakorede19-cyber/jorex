@@ -18,7 +18,7 @@ function Protected({ children }) {
 export default function App() {
   const { user } = useApp()
   const location = useLocation()
-  const [showPopup, setShowPopup] = useState(true)
+  const [showPopup, setShowPopup] = useState(false)
 
   const hideNav = location.pathname === '/auth'
 
