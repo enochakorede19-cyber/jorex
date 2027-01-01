@@ -11,15 +11,16 @@ import BottomNav from './components/BottomNav.jsx'
 import EntryPopup from './components/EntryPopup.jsx'
 
 function Protected({ children }) {
-  const { user } = useApp()
+  const { user, loading } = useApp()
+  if (loading) return <div className="p-6 text-center text-gray-500">Loading...</div>
   if (!user) return <Navigate to="/auth" replace />
   return children
 }
 
 export default function App() {
-  const { user } = useApp()
+  const { user, loading } = useApp()
   const location = useLocation()
-  const [showPopup, setShowPopup] = useState(false)
+  const [showPopup, setShowPopup] = useState(true)
 
   const hideNav = location.pathname === '/auth'
 
@@ -39,7 +40,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      {!hideNav && user && <BottomNav />}
+      {!hideNav && user && !loading && <BottomNav />}
     </div>
   )
 }
